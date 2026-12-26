@@ -2,11 +2,11 @@
 
 [English](README.md) · **简体中文**
 
-[Windows 安装包 · 0.1.16](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.16/ProbeX-Keil-Debugger-Setup-0.1.16.exe) · [中文使用指南](docs/ProbeX-Keil-Guide-0.1.16.pdf) · [测试例程](examples/README.zh-CN.md) · [发布说明](docs/releases/0.1.16.zh-CN.md)
+[Windows 安装包 · 0.1.17](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.17/ProbeX-Keil-Debugger-Setup-0.1.17.exe) · [中文使用指南](docs/ProbeX-Keil-Guide-0.1.17.pdf) · [测试例程](examples/README.zh-CN.md) · [发布说明](docs/releases/0.1.17.zh-CN.md)
 
 通过 USB 或 TCP/IP 连接 ProbeX，在 **Keil µVision** 中调试 Arm Cortex-M。选好 SWD 或 JTAG 接口，扫描并选择内核，即可在 µVision 原生的 Watch、Memory、Logic Analyzer、Event Recorder 和 Trace Data 窗口中查看目标状态。
 
-**0.1.16 更新**　双核共享 Flash 时，关闭 **Reset & halt first** 后下载，另一核可能从已经被覆盖的地址继续执行。现在擦除或编程后，另一核会保持暂停，等待复位。仅校验时，恢复另一核原有的运行或暂停状态。
+**0.1.17 更新**　五款器件的初始化流程已内置到驱动中。升级后沿用原工程的器件选择、Flash 算法和自定义脚本，无需重新配置。
 
 ## Keil 底层接口
 
@@ -28,7 +28,7 @@ Win32 驱动导出 15 个 AGDI 入口，并对接 µVision 提供的采样、事
 
 ## 首次连接
 
-1. 关闭 µVision，运行 [Windows 安装包](https://github.com/probex-embedded/probex-keil-plugin/releases/tag/v0.1.16)，选中包含 **UV4** 和 **ARM** 的 MDK 目录。在 Pack Installer 中安装芯片的设备包。
+1. 关闭 µVision，运行 [Windows 安装包](https://github.com/probex-embedded/probex-keil-plugin/releases/tag/v0.1.17)，选中包含 **UV4** 和 **ARM** 的 MDK 目录。在 Pack Installer 中安装芯片的设备包。
 2. 打开 **Options for Target → Debug → Use → ProbeX Debugger → Settings**。选择 USB 探针，或切换到 TCP/IP，点 **Scan LAN**。不支持 Arm 的探针会置灰。
 3. 选择接口和时钟，点 **Scan**。按 AXF 对应的内核选中一行。需要检查访问端口或 JTAG 链时，勾选 **Show scan details**。
 
@@ -51,7 +51,7 @@ Win32 驱动导出 15 个 AGDI 入口，并对接 µVision 提供的采样、事
 ![两次写入与一条 ITM 消息](docs/images/trace-data.png)
 
 - **On-chip DMA** 需要目标芯片支持，并在 RAM 中预留缓冲区。分配前先检查链接映射。
-- **SWO (UART / NRZ)** 需要芯片支持、实际接线和探针上报能力。条件不满足时相应选项不可用。本轮 0.1.16 实板未接 SWO，未测该链路。
+- **SWO (UART / NRZ)** 需要芯片支持、实际接线和探针上报能力。条件不满足时相应选项不可用。本轮 0.1.17 实板未接 SWO，未测该链路。
 - **Application writes** 由应用将数据写入 RAM 缓冲区，参见[单写入者例程](examples/cortex-m/README.zh-CN.md)。
 
 ## 测试例程
@@ -62,4 +62,4 @@ Win32 驱动导出 15 个 AGDI 入口，并对接 µVision 提供的采样、事
 | [通用 Cortex-M 例程](examples/cortex-m/README.zh-CN.md) | 观察 `px_phase` 波形，记录 CMSIS 事件，输出半主机消息，或用 RAM 记录变量写入。 |
 | [采样数据](examples/data/) | 查看手册中的 Logic Analyzer 采样和 RTX 事件记录。 |
 
-安装包尚未签名，下载后可核对 [SHA-256](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.16/ProbeX-Keil-Debugger-Setup-0.1.16.exe.sha256)。仓库提供文档和目标板例程，驱动以 Windows 二进制形式发布。
+安装包尚未签名，下载后可核对 [SHA-256](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.17/ProbeX-Keil-Debugger-Setup-0.1.17.exe.sha256)。仓库提供文档和目标板例程，驱动以 Windows 二进制形式发布。
