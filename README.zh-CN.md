@@ -1,4 +1,4 @@
-<!-- Screenshot URLs are immutable: when replacing an image, give it a content-hash filename and update both READMEs to the commit containing that asset. Do not overwrite a published image URL. -->
+<!-- Screenshots use immutable jsDelivr URLs with GitHub-hosted original PNG links as fallback: when replacing an image, give it a content-hash filename and update both READMEs to the commit containing that asset. Do not overwrite a published image URL. -->
 <h1 align="center">ProbeX for Keil MDK</h1>
 <p align="center"><strong>Arm Cortex-M 烧录与调试 · 原生接入 Keil µVision</strong></p>
 <p align="center">USB / Ethernet · SWD / JTAG · Flash / RAM</p>
@@ -21,8 +21,8 @@
 
 <table>
   <tr>
-    <td width="50%"><strong>探针与目标内核配置</strong><br/><a href="docs/guide/shots/route.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/route.20f8840a0f41.webp" alt="ProbeX 探针与目标配置" width="100%"/></a></td>
-    <td width="50%"><strong>Flash 烧录配置</strong><br/><a href="docs/guide/shots/flash.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/flash.315b160dd54a.webp" alt="ProbeX Flash 配置" width="100%"/></a></td>
+    <td width="50%"><strong>探针与目标内核配置</strong><br/><a href="docs/guide/shots/route.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/route.20f8840a0f41.webp" alt="ProbeX 探针与目标配置" width="100%"/></a></td>
+    <td width="50%"><strong>Flash 烧录配置</strong><br/><a href="docs/guide/shots/flash.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/flash.315b160dd54a.webp" alt="ProbeX Flash 配置" width="100%"/></a></td>
   </tr>
 </table>
 
@@ -49,12 +49,12 @@
 
 <table>
   <tr>
-    <td width="50%"><strong>Logic Analyzer · 实时变量波形</strong><br/><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/la-43-autoscale-clock.f459c8ae3bfa.webp" alt="Keil Logic Analyzer 实时波形" width="100%"/></a></td>
-    <td width="50%"><strong>Event Recorder / RTX · 系统运行状态</strong><br/><a href="docs/guide/shots/rtx-dwarf4-expanded.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/rtx-dwarf4-expanded.2bc872b69e76.webp" alt="Keil Event Recorder 与 RTX" width="100%"/></a></td>
+    <td width="50%"><strong>Logic Analyzer · 实时变量波形</strong><br/><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/la-43-autoscale-clock.f459c8ae3bfa.webp" alt="Keil Logic Analyzer 实时波形" width="100%"/></a></td>
+    <td width="50%"><strong>Event Recorder / RTX · 系统运行状态</strong><br/><a href="docs/guide/shots/rtx-dwarf4-expanded.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/rtx-dwarf4-expanded.2bc872b69e76.webp" alt="Keil Event Recorder 与 RTX" width="100%"/></a></td>
   </tr>
 </table>
 
-<p align="center"><a href="docs/guide/shots/etm-history-pico2.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/etm-history-pico2.d10565270a19.webp" alt="ETM · RP2350 真实指令执行历史" width="760"/></a><br/><sub>ETM · RP2350 真实指令执行历史</sub></p>
+<p align="center"><a href="docs/guide/shots/etm-history-pico2.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/etm-history-pico2.d10565270a19.webp" alt="ETM · RP2350 真实指令执行历史" width="760"/></a><br/><sub>ETM · RP2350 真实指令执行历史</sub></p>
 
 ## 开始使用
 

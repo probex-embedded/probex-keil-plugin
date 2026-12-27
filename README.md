@@ -1,4 +1,4 @@
-<!-- Screenshot URLs are immutable: when replacing an image, give it a content-hash filename and update both READMEs to the commit containing that asset. Do not overwrite a published image URL. -->
+<!-- Screenshots use immutable jsDelivr URLs with GitHub-hosted original PNG links as fallback: when replacing an image, give it a content-hash filename and update both READMEs to the commit containing that asset. Do not overwrite a published image URL. -->
 <h1 align="center">ProbeX for Keil MDK</h1>
 <p align="center"><strong>Native Arm Cortex-M programming and debugging in Keil µVision</strong></p>
 <p align="center">USB / Ethernet · SWD / JTAG · Flash / RAM</p>
@@ -21,8 +21,8 @@ Use ProbeX to program, debug and inspect Arm Cortex-M applications directly in K
 
 <table>
   <tr>
-    <td width="50%"><strong>Probe and target core selection</strong><br/><a href="docs/guide/shots/route.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/route.20f8840a0f41.webp" alt="ProbeX target settings" width="100%"/></a></td>
-    <td width="50%"><strong>Flash programming configuration</strong><br/><a href="docs/guide/shots/flash.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/flash.315b160dd54a.webp" alt="ProbeX Flash settings" width="100%"/></a></td>
+    <td width="50%"><strong>Probe and target core selection</strong><br/><a href="docs/guide/shots/route.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/route.20f8840a0f41.webp" alt="ProbeX target settings" width="100%"/></a></td>
+    <td width="50%"><strong>Flash programming configuration</strong><br/><a href="docs/guide/shots/flash.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/flash.315b160dd54a.webp" alt="ProbeX Flash settings" width="100%"/></a></td>
   </tr>
 </table>
 
@@ -49,12 +49,12 @@ Beyond everyday debugging, ProbeX integrates with Keil's native analysis windows
 
 <table>
   <tr>
-    <td width="50%"><strong>Logic Analyzer · Live variable waveforms</strong><br/><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/la-43-autoscale-clock.f459c8ae3bfa.webp" alt="Keil Logic Analyzer live waveforms" width="100%"/></a></td>
-    <td width="50%"><strong>Event Recorder / RTX · System activity</strong><br/><a href="docs/guide/shots/rtx-dwarf4-expanded.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/rtx-dwarf4-expanded.2bc872b69e76.webp" alt="Keil Event Recorder and RTX" width="100%"/></a></td>
+    <td width="50%"><strong>Logic Analyzer · Live variable waveforms</strong><br/><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/la-43-autoscale-clock.f459c8ae3bfa.webp" alt="Keil Logic Analyzer live waveforms" width="100%"/></a></td>
+    <td width="50%"><strong>Event Recorder / RTX · System activity</strong><br/><a href="docs/guide/shots/rtx-dwarf4-expanded.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/rtx-dwarf4-expanded.2bc872b69e76.webp" alt="Keil Event Recorder and RTX" width="100%"/></a></td>
   </tr>
 </table>
 
-<p align="center"><a href="docs/guide/shots/etm-history-pico2.png"><img src="https://raw.githubusercontent.com/probex-embedded/probex-keil-plugin/75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/etm-history-pico2.d10565270a19.webp" alt="ETM · Actual RP2350 instruction history" width="760"/></a><br/><sub>ETM · Actual RP2350 instruction history</sub></p>
+<p align="center"><a href="docs/guide/shots/etm-history-pico2.png"><img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@75527a9468f6ccd6df9de3ae302e23fcd9504c0a/docs/guide/shots/etm-history-pico2.d10565270a19.webp" alt="ETM · Actual RP2350 instruction history" width="760"/></a><br/><sub>ETM · Actual RP2350 instruction history</sub></p>
 
 ## Get started
 
