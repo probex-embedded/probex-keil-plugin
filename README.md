@@ -42,8 +42,7 @@ Beyond everyday debugging, ProbeX integrates with Keil's native analysis windows
 - **Semihosting:** View the application's console output in Keil.
 - **Trace Data and ETM:** Review events and supported hardware trace. On RP2350 Core 0, on-chip DMA/ETM records the instructions that actually executed.
 
-<p align="center"><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="docs/guide/shots/la-43-autoscale-clock.webp" width="760" alt="Live variables in Keil Logic Analyzer"/></a></p>
-<p align="center"><sub>Live variable waveforms · <a href="docs/guide/shots/rtx-dwarf4-expanded.png">Event Recorder / RTX</a> · <a href="docs/guide/shots/etm-history-pico2.png">ETM instruction history</a></sub></p>
+See the native windows: [Live variable waveforms](docs/guide/shots/la-43-autoscale-clock.webp) · [Event Recorder / RTX](docs/guide/shots/rtx-dwarf4-expanded.png) · [ETM instruction history](docs/guide/shots/etm-history-pico2.png)
 
 ## Get started
 

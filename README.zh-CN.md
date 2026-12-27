@@ -42,8 +42,7 @@
 - **Semihosting**：在 Keil 中查看目标程序的控制台输出。
 - **Trace Data 与 ETM**：观察事件以及受支持的硬件 Trace；RP2350 Core 0 可通过片上 DMA/ETM 回看真实执行过的指令。
 
-<p align="center"><a href="docs/guide/shots/la-43-autoscale-clock.png"><img src="docs/guide/shots/la-43-autoscale-clock.webp" width="760" alt="Keil Logic Analyzer 实时变量波形"/></a></p>
-<p align="center"><sub>实时变量波形 · <a href="docs/guide/shots/rtx-dwarf4-expanded.png">Event Recorder / RTX</a> · <a href="docs/guide/shots/etm-history-pico2.png">ETM 指令历史</a></sub></p>
+查看实际界面：[实时变量波形](docs/guide/shots/la-43-autoscale-clock.webp) · [Event Recorder / RTX](docs/guide/shots/rtx-dwarf4-expanded.png) · [ETM 指令历史](docs/guide/shots/etm-history-pico2.png)
 
 ## 开始使用
 
