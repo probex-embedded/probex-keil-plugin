@@ -1,55 +1,80 @@
-# ProbeX for Keil MDK
+<h1 align="center">ProbeX for Keil MDK</h1>
+<p align="center"><strong>Native Arm Cortex-M debugging in Keil µVision</strong></p>
+<p align="center">USB / Ethernet · SWD / JTAG · Flash / RAM · Live analysis &amp; Trace</p>
+<p align="center">
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe"><strong>⬇ Download for Windows · v0.1.18</strong></a>
+  · <a href="docs/ProbeX-Keil-Guide-0.1.18-en.pdf">User guide</a>
+  · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-[简体中文](README.zh-CN.md) · [Download for Windows](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe) · [User guide](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) · [What’s new](docs/releases/0.1.18.md)
+ProbeX connects directly to Keil µVision for firmware programming, source-level debugging and runtime analysis. Use your existing projects and device packs, whether your probe is connected by USB or across the lab network. There is no external GDB server to start and no need to switch IDEs.
 
-**Your ProbeX. Your familiar µVision workflow.**
+## Why ProbeX?
 
-Program, debug and inspect Cortex-M applications from Keil µVision with a ProbeX connected over USB or TCP/IP. Keep using the IDE, device packs, breakpoints and analysis windows you already know.
+|  |  |
+| --- | --- |
+| **Keep your workflow** | Use Keil projects, device packs and Flash algorithms for Flash and RAM debugging, stepping, breakpoints and watchpoints. |
+| **Observe a running system** | Attach to an existing application without downloading or resetting it. Follow changing variables in Live Watch and Logic Analyzer without additional trace wiring. |
+| **From desk to lab** | Discover USB and network probes, scan multiple network interfaces or enter an IP address. Use the same project with a local or network-connected probe. |
+| **Go beyond breakpoints** | Inspect application behavior using Keil's native Event Recorder, RTX Viewer, semihosting and Trace Data windows. Review actual instruction history on supported targets. |
 
-![Live signals in Keil Logic Analyzer](docs/guide/shots/la-43-autoscale-clock.png)
-*Live target variables in the native µVision Logic Analyzer, sampled through the debug port.*
+## A native µVision experience
 
-## What you can do
+<table>
+  <tr>
+    <td width="50%"><strong>Select your probe, interface and target core</strong><br/><img src="docs/guide/shots/route.png" alt="ProbeX target settings" width="100%"/></td>
+    <td width="50%"><strong>Select Flash algorithms and programming regions</strong><br/><img src="docs/guide/shots/flash.png" alt="ProbeX Flash settings" width="100%"/></td>
+  </tr>
+</table>
 
-| | |
-|---|---|
-| **Connect to your target** | Discover USB and Ethernet probes, select SWD or JTAG, identify available cores and choose the link clock. |
-| **Program and debug** | Download and verify Flash using device-pack algorithms. Set hardware breakpoints and data watchpoints, step through code and inspect registers, memory and variables. |
-| **Inspect a running system** | Attach without resetting or downloading. Observe RAM variables, collect Semihosting output and use Keil Event Recorder. |
-| **Understand what happened** | Follow real application events, display live waveforms and review executed instructions with ETM on a supported target. |
+### Watch your application run
 
-## Built into the Keil experience
+Use Logic Analyzer to see how variables change over time in motor-control, sensor and communication applications. Event Recorder and RTX Viewer provide a different view: thread activity and the sequence of application events.
 
-| Select your target | Program from µVision |
-|:---:|:---:|
-| ![Target core selection](docs/guide/shots/route.png) | ![Flash algorithm selection](docs/guide/shots/flash.png) |
+<table>
+  <tr>
+    <td width="50%"><strong>Logic Analyzer · Live variable waveforms</strong><br/><img src="docs/guide/shots/la-43-autoscale-clock.png" alt="Live waveforms in Keil Logic Analyzer" width="100%"/></td>
+    <td width="50%"><strong>Event Recorder · RTOS events</strong><br/><img src="docs/guide/shots/rtx-dwarf4-expanded.png" alt="Keil Event Recorder and RTX Viewer" width="100%"/></td>
+  </tr>
+</table>
 
-Use the target and Flash configuration pages to select the processor and its programming algorithms. A device family pack (DFP) is still your source of device descriptions and Flash algorithms.
+### Follow the execution path
 
-### See your application in action
+On a Raspberry Pi Pico 2 (RP2350 Cortex-M33 Core 0), ProbeX supports on-chip DMA/ETM instruction trace. Stop the target and press **Ctrl+T** in µVision to review the instructions that actually executed, rather than just the last breakpoint.
 
-![Keil Event Recorder and RTX application activity](docs/guide/shots/rtx-dwarf4-expanded.png)
+<p align="center"><img src="docs/guide/shots/etm-history-pico2.png" alt="Actual Pico 2 ETM instruction history" width="760"/></p>
 
-Inspect RTOS activity and application events through Keil's own analysis windows. Live memory sampling works without adding a trace cable. On supported targets, dedicated hardware trace provides a separate capture path.
+[Set up instruction trace on Pico 2](ETM.md)
 
-![RP2350 instruction history](docs/guide/shots/etm-history-pico2.png)
+## Features & compatibility
 
-On an RP2350 Cortex-M33 Core 0, the on-chip DMA/ETM option records actual executed instructions. Press **Ctrl+T** in µVision to inspect the history in Disassembly. [Trace setup for Pico 2](ETM.md)
+| Feature | Support |
+| --- | --- |
+| Host | Windows, 32-bit µVision 5 |
+| Probe connection | USB, TCP/IP; multi-interface network discovery and manual IP |
+| Debug interfaces | Cortex-M SWD / JTAG; target core selection and multicore device discovery |
+| Programming and startup | CMSIS Device Family Pack / FLM; Flash erase, program and verify, Flash XIP and full RAM ELF startup |
+| Source debugging | Run, halt, reset, step, call stack, locals, registers and memory |
+| Breakpoints and watchpoints | Hardware breakpoints, conditions and hit counts, DWT data watchpoints; experimental Flash software breakpoints |
+| Runtime analysis | Live Watch, multi-signal Logic Analyzer sampling, Event Recorder, RTX Viewer and semihosting |
+| Trace | Application events, Trace Data, supported SWO capture paths and on-chip ETM instruction history |
+
+Hardware testing includes STM32F103ZE and Pico 2. Version 0.1.18 has been verified on a Pico 2 over SWD at 20 MHz for Flash/RAM source debugging and ETM instruction records. Live waveforms use MEM-AP sampling; hardware trace availability depends on the probe and MCU, with ETM currently supported on RP2350 Core 0. See the [release notes](docs/releases/0.1.18.md) for details.
 
 ## Get started in three steps
 
-1. Install [Keil MDK](https://www.keil.arm.com/) and your MCU's device family pack. Download the ProbeX Keil Debugger installer from [Releases](https://github.com/probex-embedded/probex-keil-plugin/releases).
-2. In µVision, open **Options for Target → Debug** and select **ProbeX Debugger**. Open **Settings** to choose your probe, interface and core.
-3. Select the Flash algorithm on the **Flash** page, then download and debug normally. For non-intrusive inspection, select **Attach and keep running** and turn off automatic Flash download.
+1. Install Keil MDK and the target device family pack. Close µVision and run the [ProbeX installer](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe).
+2. In **Options for Target → Debug**, select **ProbeX Debugger**. Open Settings and select your probe and core.
+3. Select a programming algorithm on the Flash page and use the familiar LOAD and Start Debug commands. For an existing application, choose Attach mode and disable automatic download.
 
-## Compatibility
+| Resource | Contents |
+| --- | --- |
+| [User guide (PDF)](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) | Illustrated 29-page guide to installation, debugging, waveforms, event recording and trace |
+| [Examples](examples/README.md) | STM32F103ZE µVision project, Cortex-M examples and sample captures |
+| [Installation and updates](docs/INSTALL.md) | MDK detection, upgrades and uninstall |
+| [RAM debugging](docs/RAM-DEBUG.md) | RAM ELF loading, startup and debug configuration |
+| [Release history](https://github.com/probex-embedded/probex-keil-plugin/releases) | Latest releases and installers |
 
-- Windows with 32-bit µVision 5 and a compatible ProbeX USB or Ethernet probe.
-- Arm Cortex-M devices over SWD/JTAG; Flash support depends on the selected device pack and algorithm.
-- Live variable sampling and Semihosting work over the debug connection. ETM history is currently specific to RP2350 Core 0; SWO requires a probe and target that support physical SWO capture.
+Share feedback via [Issues](https://github.com/probex-embedded/probex-keil-plugin/issues), including the MCU, ProbeX model and firmware, µVision version and the behavior you observed.
 
-## Learn more
-
-[User guide](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) · [Examples](examples/README.md) · [Installation and updates](docs/INSTALL.md) · [RAM debugging](docs/RAM-DEBUG.md) · [Release notes](docs/releases/0.1.18.md)
-
-This repository provides documentation and target examples; the plugin is distributed as a Windows binary.
+This repository provides product documentation and examples. The Keil plugin is distributed as a Windows binary.
