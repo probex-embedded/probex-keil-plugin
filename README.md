@@ -46,11 +46,11 @@ DAPLink is an established CMSIS-DAP interface firmware, particularly useful for 
 | --- | --- | --- |
 | Core debugging | SWD/JTAG, Flash download, breakpoints, stepping, registers and memory | The same familiar Keil workflow, with Flash/RAM debugging and Attach |
 | **Probe connection** | Typically local USB | **USB + Ethernet TCP/IP** with multi-interface/subnet discovery and direct network probe selection inside Keil |
-| **Debug performance** | CMSIS-DAP single and block DAP transfers | **Dedicated ProbeX protocol** supports probe-side execution of grouped bus operations to reduce host round trips |
+| **Debug performance** | CMSIS-DAP register/block transfers and [command batching](https://arm-software.github.io/CMSIS-DAP/latest/group__DAP__ExecuteCommands__gr.html) (probe-dependent) | **Purpose-built ProbeX operations**, including APv2 and extended MEM-AP, execute on the probe to reduce round trips in supported workflows |
 | **Trace extensions** | Depends on the probe and target's SWO and other capabilities | Capability-aware capture configuration and actual instruction history using on-chip DMA/ETM on RP2350 Core 0 |
 | **Beyond Keil** | Broad compatibility with CMSIS-DAP-enabled IDEs | Reuse compatible ProbeX hardware with [ProbeX Insight](https://github.com/probex-embedded/probex-insight) and [Desktop / CLI / GDB Server / MCP](https://github.com/probex-embedded/probex-host-tools) for RISC-V, WCH, FPGA and hardware debugging automation |
 
-**Performance is more than clock speed.** The reference ProbeX firmware achieved **2.32 / 2.31 MB/s** SRAM read/write over 30 MHz SWD, including USB transport. Keil plugin v0.1.18 has separately passed real Flash/RAM debugging on Pico 2 at SWD 20 MHz. See the [firmware benchmark results](https://github.com/probex-embedded/probex-firmware#measured-performance-highlights).
+**Performance is more than clock speed.** On 360 MHz reference hardware, the ProbeX firmware achieved **2.32 / 2.31 MB/s** SRAM read/write over 30 MHz SWD, including USB transport. Keil plugin v0.1.18 has separately passed real Flash/RAM debugging on Pico 2 at SWD 20 MHz. See the [firmware benchmark results](https://github.com/probex-embedded/probex-firmware#measured-performance-highlights).
 
 > The comparison uses the [official DAPLink USB reference firmware](https://github.com/ARMmbed/DAPLink) and [CMSIS-DAP specification](https://arm-software.github.io/CMSIS-DAP/latest/index.html) as its baseline. Probe implementations and extensions vary. The throughput figure is a ProbeX firmware measurement, not a controlled head-to-head DAPLink benchmark. The Keil plugin targets Arm Cortex-M; separate ProbeX tools provide other architectures and MCP workflows.
 

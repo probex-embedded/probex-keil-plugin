@@ -46,11 +46,11 @@ DAPLink 是成熟的 CMSIS-DAP 接口固件，尤其适合开发板的 USB 调�
 | --- | --- | --- |
 | 基础调试 | SWD/JTAG、Flash 下载、断点、单步、寄存器与内存 | 延续相同的 Keil 工作流，支持 Flash/RAM 和 Attach |
 | **探针连接** | 通常通过本地 USB | **USB + Ethernet TCP/IP**，在 Keil 中直接扫描多网卡、网段和选择网络探针 |
-| **调试性能** | CMSIS-DAP 标准单次及批量 DAP 传输 | **专用 ProbeX 协议**，支持将多次总线操作集中到探针执行，减少主机通信往返 |
+| **调试性能** | CMSIS-DAP 标准寄存器、块传输以及[命令批处理](https://arm-software.github.io/CMSIS-DAP/latest/group__DAP__ExecuteCommands__gr.html)（取决于探针能力） | **专用 ProbeX 协议**支持 APv2、扩展 MEM-AP 等操作在探针端执行，减少复杂流程的通信往返 |
 | **Trace 扩展** | 取决于探针和目标的 SWO 等支持 | 支持能力感知的采集配置，并可在 RP2350 Core 0 上利用片上 DMA/ETM 获取真实指令历史 |
 | **使用场景** | 广泛兼容支持 CMSIS-DAP 的 IDE | 同一兼容 ProbeX 探针还可切换到 [ProbeX Insight](https://github.com/probex-embedded/probex-insight)、[Desktop / CLI / GDB Server / MCP](https://github.com/probex-embedded/probex-host-tools)，用于 RISC-V、WCH、FPGA 和自动化硬件调试 |
 
-**性能不只是时钟频率。** ProbeX 参考固件在 30 MHz SWD 的 SRAM 读写测试中达到 **2.32 / 2.31 MB/s**（包含 USB 传输）；Keil 插件 v0.1.18 已在 Pico 2 上以 SWD 20 MHz 完成实际 Flash/RAM 调试验收。见 [ProbeX 固件性能实测](https://github.com/probex-embedded/probex-firmware#measured-performance-highlights)。
+**性能不只是时钟频率。** ProbeX 参考固件在 360 MHz 参考硬件上，以 30 MHz SWD 的 SRAM 读写测试中达到 **2.32 / 2.31 MB/s**（包含 USB 传输）；Keil 插件 v0.1.18 已在 Pico 2 上以 SWD 20 MHz 完成实际 Flash/RAM 调试验收。见 [ProbeX 固件性能实测](https://github.com/probex-embedded/probex-firmware#measured-performance-highlights)。
 
 > 对比以 [官方 DAPLink USB 参考固件](https://github.com/ARMmbed/DAPLink) 和 [CMSIS-DAP 规范](https://arm-software.github.io/CMSIS-DAP/latest/index.html) 为基准。不同探针的硬件与扩展能力有差异；上述吞吐量是 ProbeX 固件实测，不是同条件下与 DAPLink 的速度对比。Keil 插件本身面向 Arm Cortex-M，其他架构及 MCP 工作流由独立的 ProbeX 工具提供。
 
