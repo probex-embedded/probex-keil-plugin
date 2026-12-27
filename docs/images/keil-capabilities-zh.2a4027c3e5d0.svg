@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="cap-zh-title">
+  <title id="cap-zh-title">ProbeX for Keil MDK — 全功能原生 AGDI 驱动能力全景</title>
+  <defs>
+    <!-- Smooth cool-mist to warm-linen atmospheric transition bridging the dark org hero to the light page -->
+    <linearGradient id="canvas-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edf3f9"/>
+      <stop offset="46%" stop-color="#f6f6f3"/>
+      <stop offset="100%" stop-color="#fbf1e4"/>
+    </linearGradient>
+    <radialGradient id="mist-cool" cx="0.12" cy="0.08" r="0.52">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#edf3f9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mist-warm" cx="0.88" cy="0.92" r="0.55">
+      <stop offset="0%" stop-color="#f5b971" stop-opacity="0.20"/>
+      <stop offset="60%" stop-color="#e89a5a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#fbf1e4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9d8e8"/>
+      <stop offset="50%" stop-color="#ddd9d0"/>
+      <stop offset="100%" stop-color="#e4ceb5"/>
+    </linearGradient>
+    <linearGradient id="rule-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55"/>
+      <stop offset="38%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="72%" stop-color="#6ca378" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#d48246" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="card-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f6fafc" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="card-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f6f8fc" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="card-3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f7faf5" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="card-4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fdf7ef" stop-opacity="0.94"/>
+    </linearGradient>
+    <pattern id="soft-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#64748b" stroke-opacity="0.042" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="360" rx="14" fill="url(#canvas-grad)"/>
+  <rect width="1200" height="360" rx="14" fill="url(#soft-grid)"/>
+  <rect width="1200" height="360" rx="14" fill="url(#mist-cool)"/>
+  <rect width="1200" height="360" rx="14" fill="url(#mist-warm)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="13.5" fill="none" stroke="url(#border-grad)" stroke-width="1.4"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="34" y="38" fill="#1e293b" font-size="16.5" font-weight="700" letter-spacing="-0.2">全功能原生 AGDI 驱动能力全景</text>
+    <text x="34" y="58" fill="#5e6b78" font-size="12">零外部 GDB Server · 沿用现有 Keil 工程、CMSIS 设备包与 .flm 算法</text>
+
+    <rect x="984" y="22" width="182" height="27" rx="13.5" fill="#fffaf3" stroke="#e2cab0"/>
+    <circle cx="1000" cy="35.5" r="3.5" fill="#c25d32"/>
+    <text x="1012" y="39.5" fill="#7c3e20" font-size="11.5" font-weight="700">Keil µVision 5 · v0.1.18</text>
+
+    <!-- Cool-to-warm bridge hairline -->
+    <line x1="34" y1="73" x2="1166" y2="73" stroke="url(#rule-grad)" stroke-width="1.2"/>
+
+    <!-- Card 01: Soft Teal-Slate (echoes hero cyan calmly) -->
+    <g transform="translate(34, 88)">
+      <rect width="556" height="116" rx="11" fill="url(#card-1)" stroke="#cde0e8" stroke-width="1.2"/>
+      <rect x="18" y="18" width="32" height="24" rx="6" fill="#e6f4f6" stroke="#b5dbe0"/>
+      <text x="34" y="34" text-anchor="middle" fill="#17616e" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">01</text>
+
+      <text x="60" y="35" fill="#1b2a36" font-size="15" font-weight="700">USB + 网口 / Wi-Fi 多通路接入</text>
+      <text x="18" y="58" fill="#556674" font-size="12.2">USB 即插即用 · TCP/IP 多网卡自动扫描 · 手动 IP 直连远程探针</text>
+
+      <g transform="translate(18, 74)" font-size="11.2" font-weight="600">
+        <rect x="0" y="0" width="94" height="25" rx="6" fill="#eef7f8" stroke="#c3e0e5"/>
+        <text x="47" y="16.5" text-anchor="middle" fill="#165a66">SWD / JTAG</text>
+
+        <rect x="102" y="0" width="128" height="25" rx="6" fill="#eef7f8" stroke="#c3e0e5"/>
+        <text x="166" y="16.5" text-anchor="middle" fill="#165a66">Arm APv2 多核扫描</text>
+
+        <rect x="238" y="0" width="104" height="25" rx="6" fill="#eef7f8" stroke="#c3e0e5"/>
+        <text x="290" y="16.5" text-anchor="middle" fill="#165a66">实时 Vref 检测</text>
+
+        <rect x="350" y="0" width="124" height="25" rx="6" fill="#eef7f8" stroke="#c3e0e5"/>
+        <text x="412" y="16.5" text-anchor="middle" fill="#165a66">Test link 链路诊断</text>
+      </g>
+    </g>
+
+    <!-- Card 02: Calm Steel Blue (echoes hero Keil blue) -->
+    <g transform="translate(610, 88)">
+      <rect width="556" height="116" rx="11" fill="url(#card-2)" stroke="#d0dceb" stroke-width="1.2"/>
+      <rect x="18" y="18" width="32" height="24" rx="6" fill="#eaf1fa" stroke="#bfd1ea"/>
+      <text x="34" y="34" text-anchor="middle" fill="#275282" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">02</text>
+
+      <text x="60" y="35" fill="#1d2938" font-size="15" font-weight="700">CMSIS Flash / 多 Bank 与 RAM 调试</text>
+      <text x="18" y="58" fill="#586675" font-size="12.2">复用 DFP 与 .flm 算法 · 擦除（可保扇区余字节）/ 编程 / 校验 / 复位运行</text>
+
+      <g transform="translate(18, 74)" font-size="11.2" font-weight="600">
+        <rect x="0" y="0" width="110" height="25" rx="6" fill="#f0f5fb" stroke="#c7d7eb"/>
+        <text x="55" y="16.5" text-anchor="middle" fill="#254d7a">多 Bank 边界保护</text>
+
+        <rect x="118" y="0" width="88" height="25" rx="6" fill="#f0f5fb" stroke="#c7d7eb"/>
+        <text x="162" y="16.5" text-anchor="middle" fill="#254d7a">Flash XIP</text>
+
+        <rect x="214" y="0" width="124" height="25" rx="6" fill="#f0f5fb" stroke="#c7d7eb"/>
+        <text x="276" y="16.5" text-anchor="middle" fill="#254d7a">完整 RAM ELF 装载</text>
+
+        <rect x="346" y="0" width="122" height="25" rx="6" fill="#f0f5fb" stroke="#c7d7eb"/>
+        <text x="407" y="16.5" text-anchor="middle" fill="#254d7a">扇区字节保留擦除</text>
+      </g>
+    </g>
+
+    <!-- Card 03: Warm Sage Green (bridges cool to warm) -->
+    <g transform="translate(34, 220)">
+      <rect width="556" height="116" rx="11" fill="url(#card-3)" stroke="#d3e0d0" stroke-width="1.2"/>
+      <rect x="18" y="18" width="32" height="24" rx="6" fill="#ebf4e9" stroke="#bfd6bb"/>
+      <text x="34" y="34" text-anchor="middle" fill="#356136" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">03</text>
+
+      <text x="60" y="35" fill="#202c22" font-size="15" font-weight="700">全套源码调试、断点与无损 Attach</text>
+      <text x="18" y="58" fill="#59685b" font-size="12.2">下载调试 &amp; 无损 Attach 抓现场 · 单步 / 调用栈 / 寄存器 / Memory / Watch</text>
+
+      <g transform="translate(18, 74)" font-size="11.2" font-weight="600">
+        <rect x="0" y="0" width="124" height="25" rx="6" fill="#f1f7ef" stroke="#c6dabf"/>
+        <text x="62" y="16.5" text-anchor="middle" fill="#305831">条件 / 命中计数断点</text>
+
+        <rect x="132" y="0" width="124" height="25" rx="6" fill="#f1f7ef" stroke="#c6dabf"/>
+        <text x="194" y="16.5" text-anchor="middle" fill="#305831">实验性 Flash 软断点</text>
+
+        <rect x="264" y="0" width="120" height="25" rx="6" fill="#f1f7ef" stroke="#c6dabf"/>
+        <text x="324" y="16.5" text-anchor="middle" fill="#305831">DWT 读写观察点</text>
+
+        <rect x="392" y="0" width="116" height="25" rx="6" fill="#f1f7ef" stroke="#c6dabf"/>
+        <text x="450" y="16.5" text-anchor="middle" fill="#305831">退出调试恢复运行</text>
+      </g>
+    </g>
+
+    <!-- Card 04: Warm Terracotta-Amber (lands warmly into light page) -->
+    <g transform="translate(610, 220)">
+      <rect width="556" height="116" rx="11" fill="url(#card-4)" stroke="#e6d2bc" stroke-width="1.2"/>
+      <rect x="18" y="18" width="32" height="24" rx="6" fill="#fbf0e3" stroke="#e5c5a1"/>
+      <text x="34" y="34" text-anchor="middle" fill="#a35124" font-size="11.5" font-weight="800" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">04</text>
+
+      <text x="60" y="35" fill="#2c221b" font-size="15" font-weight="700">不停机波形、RTOS 与片上 ETM 历史</text>
+      <text x="18" y="58" fill="#6b5d51" font-size="12.2">MEM-AP 实时采样（免 SWO 脚）· Event Recorder / RTX · Semihosting</text>
+
+      <g transform="translate(18, 74)" font-size="11.2" font-weight="600">
+        <rect x="0" y="0" width="104" height="25" rx="6" fill="#fcf4ea" stroke="#e6caa8"/>
+        <text x="52" y="16.5" text-anchor="middle" fill="#964920">Logic Analyzer</text>
+
+        <rect x="112" y="0" width="88" height="25" rx="6" fill="#fcf4ea" stroke="#e6caa8"/>
+        <text x="156" y="16.5" text-anchor="middle" fill="#964920">Live Watch</text>
+
+        <rect x="208" y="0" width="136" height="25" rx="6" fill="#fcf4ea" stroke="#e6caa8"/>
+        <text x="276" y="16.5" text-anchor="middle" fill="#964920">Event Recorder / RTX</text>
+
+        <rect x="352" y="0" width="144" height="25" rx="6" fill="#fcf4ea" stroke="#e6caa8"/>
+        <text x="424" y="16.5" text-anchor="middle" fill="#964920">ETM 指令历史 · Ctrl+T</text>
+      </g>
+    </g>
+  </g>
+</svg>
