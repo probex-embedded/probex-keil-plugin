@@ -1,65 +1,55 @@
 # ProbeX for Keil MDK
 
-**English** · [简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Download for Windows](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe) · [User guide](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) · [What’s new](docs/releases/0.1.18.md)
 
-[Windows installer · 0.1.17](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.17/ProbeX-Keil-Debugger-Setup-0.1.17.exe) · [User guide](docs/ProbeX-Keil-Guide-0.1.17-en.pdf) · [Examples](examples/) · [Release notes](docs/releases/0.1.17.md)
+**Your ProbeX. Your familiar µVision workflow.**
 
-Debug Arm Cortex-M targets in **Keil µVision** over USB or TCP/IP. Select a ProbeX probe, choose SWD or JTAG, and scan for the core you want to debug. The native Win32 AGDI driver connects the probe to µVision’s Watch, Memory, Logic Analyzer, Event Recorder and Trace Data windows.
+Program, debug and inspect Cortex-M applications from Keil µVision with a ProbeX connected over USB or TCP/IP. Keep using the IDE, device packs, breakpoints and analysis windows you already know.
 
-**New in 0.1.17** — The driver now handles initialization for five devices internally. Keep your existing device selection, Flash algorithm and custom scripts.
+![Live signals in Keil Logic Analyzer](docs/guide/shots/la-43-autoscale-clock.png)
+*Live target variables in the native µVision Logic Analyzer, sampled through the debug port.*
 
-## Keil interfaces
+## What you can do
 
-The driver exports 15 AGDI entry points. µVision also provides host callbacks for recording, sampling, Trace Data and Flash download.
+| | |
+|---|---|
+| **Connect to your target** | Discover USB and Ethernet probes, select SWD or JTAG, identify available cores and choose the link clock. |
+| **Program and debug** | Download and verify Flash using device-pack algorithms. Set hardware breakpoints and data watchpoints, step through code and inspect registers, memory and variables. |
+| **Inspect a running system** | Attach without resetting or downloading. Observe RAM variables, collect Semihosting output and use Keil Event Recorder. |
+| **Understand what happened** | Follow real application events, display live waveforms and review executed instructions with ETM on a supported target. |
 
-| µVision feature | Interface | What it does |
-| --- | --- | --- |
-| Driver and session | `DllUv3Cap`, `EnumUvARM7`, `AG_Init` | Select the probe, negotiate capabilities, load project settings and manage the session. |
-| Run control and registers | `AG_GoStep`, `AG_RegAcc`, `AG_AllReg` | Run, pause, step, run to an address and inspect registers while halted. |
-| Memory and target map | `AG_MemAcc`, `AG_MemAccX`, `AG_MemAtt`, `AG_TARGETMAP` | Live memory reads, memory attributes, pack-defined regions, explicit access ports and security views. |
-| Debug Access Port | `AG_DapAcc` | DP/AP access, SWJ/JTAG sequences, clock selection and atomic transfers when the probe supports them. Supports APv1 and APv2 routes. |
-| Breakpoints and watchpoints | `AG_BpInfo`, `AG_BreakFunc`, `AG_BreakResAlloc` | Allocate FPB execution breakpoints and DWT data watchpoints. Use conditions, hit counts and supported tracepoints. |
-| Flash download | `AG_Init` Flash commands, image and progress callbacks | Select a CMSIS device pack’s FLM or Flash sequence. Erase, program, verify and cancel downloads. |
-| Logic Analyzer | `AG_QUERY_LASIG`, `AG_KILLED_LASIG` | Add and remove signals. MEM-AP sampling reads variables periodically and can miss short pulses. |
-| Event Recorder | `SMF_EVTRECORDER_CONF`, `EventRecorderInfo`, `AG_MemAcc` | Register the application recorder and read its RAM buffer. Works with instrumented bare-metal and RTOS applications. |
-| Trace Data | `UV_TRACE_IF_INIT`, `UV_TRACE_WIN_CONFIG` | Expose captured data accesses, ITM output, exceptions and counters to the native list, filters and CSV export. Availability depends on the capture source. |
-| Instruction history | `AG_HistFunc` | Requires a source of executed instructions. A PC associated with a data write does not provide full instruction history. |
-| Semihosting | `BKPT 0xAB`, `AG_Serial` | Handle semihost calls, console input and output, and supported host file operations. Open **Serial Windows → UART #1** for the example. |
+## Built into the Keil experience
 
-## Connect a target
+| Select your target | Program from µVision |
+|:---:|:---:|
+| ![Target core selection](docs/guide/shots/route.png) | ![Flash algorithm selection](docs/guide/shots/flash.png) |
 
-1. Close µVision. Run the [Windows installer](https://github.com/probex-embedded/probex-keil-plugin/releases/tag/v0.1.17) and select the MDK folder containing **UV4** and **ARM**. Install the target’s Device Family Pack in Pack Installer.
-2. Open **Options for Target → Debug → Use → ProbeX Debugger → Settings**. Select a USB probe or choose TCP/IP and use **Scan LAN**. Probes without Arm support are greyed out.
-3. Set the port and clock, then click **Scan**. Select the core that matches your AXF. **Show scan details** reveals the underlying access ports and TAPs.
+Use the target and Flash configuration pages to select the processor and its programming algorithms. A device family pack (DFP) is still your source of device descriptions and Flash algorithms.
 
-![ProbeX settings in a sample dual-core project](docs/images/first.png)
+### See your application in action
 
-### Attach without interrupting a running application
+![Keil Event Recorder and RTX application activity](docs/guide/shots/rtx-dwarf4-expanded.png)
 
-Select **Attach and keep running**. Clear **Run to main** and **Utilities → Update Target before Debugging**. Check startup scripts for resets and writes. Load matching symbols, open Watch, and click **Stop** when you need to inspect registers. An already halted core stays halted on connection. **Resume on debug exit** is enabled by default.
+Inspect RTOS activity and application events through Keil's own analysis windows. Live memory sampling works without adding a trace cable. On supported targets, dedicated hardware trace provides a separate capture path.
 
-### Program Flash
+![RP2350 instruction history](docs/guide/shots/etm-history-pico2.png)
 
-Select the bank covering the load address. **Select FLM…** lists algorithms declared by the device pack. In **Utilities**, select **Use Debug Driver**. Press **F8** and check Build Output. Choose **Reset & run** to start the new image after a successful download, or reset manually.
+On an RP2350 Cortex-M33 Core 0, the on-chip DMA/ETM option records actual executed instructions. Press **Ctrl+T** in µVision to inspect the history in Disassembly. [Trace setup for Pico 2](ETM.md)
 
-**Flash software breakpoints are experimental.** They rewrite Flash and increase wear. Use a compatible FLM. They are unavailable with live Attach or coordinated dual-core halt.
+## Get started in three steps
 
-### Follow a write in Trace Data
+1. Install [Keil MDK](https://www.keil.arm.com/) and your MCU's device family pack. Download the ProbeX Keil Debugger installer from [Releases](https://github.com/probex-embedded/probex-keil-plugin/releases).
+2. In µVision, open **Options for Target → Debug** and select **ProbeX Debugger**. Open **Settings** to choose your probe, interface and core.
+3. Select the Flash algorithm on the **Flash** page, then download and debug normally. For non-intrusive inspection, select **Attach and keep running** and turn off automatic Flash download.
 
-On supported targets, set a write tracepoint with `TAP variable_name`. Run, stop and open **Trace Data**. In the example below, rows 8171–8173 show two writes followed by ITM port 0, all carrying `0xFFA`. Read the Index column for order. Equal delayed timestamps cannot measure the interval between instructions.
+## Compatibility
 
-![Two memory writes followed by an ITM message](docs/images/trace-data.png)
+- Windows with 32-bit µVision 5 and a compatible ProbeX USB or Ethernet probe.
+- Arm Cortex-M devices over SWD/JTAG; Flash support depends on the selected device pack and algorithm.
+- Live variable sampling and Semihosting work over the debug connection. ETM history is currently specific to RP2350 Core 0; SWO requires a probe and target that support physical SWO capture.
 
-- **On-chip DMA** requires a compatible target and a reserved RAM buffer. Check the linker map before assigning it.
-- **SWO (UART / NRZ)** requires target support, a wired SWO pin and a probe that reports the capability. The setting is disabled when unavailable. SWO was not wired for the 0.1.17 hardware tests.
-- **Application writes** uses an application-managed RAM buffer. See the [single-producer example](examples/cortex-m/README.md#application-writes-page-28).
+## Learn more
 
-## Try the examples
+[User guide](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) · [Examples](examples/README.md) · [Installation and updates](docs/INSTALL.md) · [RAM debugging](docs/RAM-DEBUG.md) · [Release notes](docs/releases/0.1.18.md)
 
-| Example | First check |
-| --- | --- |
-| [STM32F103ZE µVision project](examples/stm32f103zet6/) | Build Flash or RAM, break at `debug_step` and change `g_step` in Watch. |
-| [Portable Cortex-M examples](examples/cortex-m/) | Plot `px_phase`, record a CMSIS event, print a message or log writes to RAM. |
-| [Sample captures](examples/data/) | Inspect Logic Analyzer samples and RTX events from the guide. |
-
-The release includes an unsigned installer and a [SHA-256 checksum](https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.17/ProbeX-Keil-Debugger-Setup-0.1.17.exe.sha256). This repository contains documentation and target examples. The driver is distributed as a Windows binary.
+This repository provides documentation and target examples; the plugin is distributed as a Windows binary.

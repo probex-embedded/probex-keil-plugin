@@ -1,0 +1,7 @@
+# ETM instruction history (RP2350 Core 0)
+
+ProbeX for Keil MDK 0.1.18 supports on-chip DMA / TRACECAP for instruction-only ETM v4 capture on RP2350 Core 0. Select **Trace → On-chip DMA / ETM instruction history**. Reserve an aligned 4, 8, 16 or 32 KiB SRAM ring in the linker map, use a single RP2350 Cortex-M33 Core 0 through USB/SWD, and use hardware breakpoints. Attach does not change trace hardware until the first explicit Go from a halted core. Inspect Instruction History after Stop. This mode is separate from SWO and DWT data trace; it does not synthesize PCs from samples or support reverse execution/register history.
+
+Instructions are decoded using OpenCSD v1.4.1 from actual executable target bytes after halt, so code must remain unchanged during the run (including peer-core/DMA changes). A physical hardware FIFO/ring overflow, invalid instruction address or discontinuity invalidates the capture; the terminal M-profile DebugHalt discard is accepted only if its preferred return PC matches the actual halted PC. The history holds the latest 8192 decoded PCs; the raw host capture is bounded to 8 MiB per Go. Short runs are recommended until continuous ETM throughput has been characterized. Debug entry/exit inside a Go, trace gaps and self-modifying code are not qualified. No full instruction history is claimed for ITM/SWO.
+
+See the [English user guide](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) and the [0.1.18 release notes](docs/releases/0.1.18.md).
