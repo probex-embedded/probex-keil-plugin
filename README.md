@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>Access: USB · Ethernet · Wi-Fi</code> &nbsp;·&nbsp;
   <code>Link: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>Release: v0.1.18</code>
+  <code>Release: v0.2.0</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe"><strong>Download Windows Installer (v0.1.18)</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.1.18-en.pdf"><strong>User Guide (PDF)</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe"><strong>Download Windows Installer (v0.2.0)</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.2.0-en.pdf"><strong>User Guide (PDF)</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.md"><strong>Examples</strong></a>
   &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -109,7 +109,7 @@
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · INSTALL</b></sub><br /><br />
-      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe">Windows installer (v0.1.18)</a>, confirm your MDK path and install (existing drivers stay intact).
+      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe">Windows installer (v0.2.0)</a>, confirm your MDK path and install (existing drivers stay intact).
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · CONNECT</b></sub><br /><br />
@@ -126,10 +126,10 @@
 
 - **Requirements** — 32-bit **Keil µVision 5** on Windows + compatible ProbeX V2.0 probes (HSLink Pro, akaLink Lite, Raspberry Pi Pico 2, HPM5E00EVK Ethernet, ESP32-C6 Wi-Fi, etc.).
 - **Target support** — Built for Arm Cortex-M devices (including STM32, RP2350, and multicore targets); Flash programming scales with your selected CMSIS DFP and `.flm` algorithms.
-- **Notes** — ETM instruction history currently targets RP2350 Core 0 (up to 8,192 rolling instructions); physical SWO depends on probe and target wiring; Flash SW breakpoints are experimental; SHA-256 checksums are published in the [v0.1.18 release notes](docs/releases/0.1.18.md).
+- **Notes** — ETM instruction history currently targets RP2350 Core 0 (up to 8,192 rolling instructions); physical SWO depends on probe and target wiring; Flash SW breakpoints are experimental; SHA-256 checksums are published in the [v0.2.0 release notes](docs/releases/0.2.0.md).
 
-[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) ·
-[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.1.18.pdf) ·
+[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.2.0-en.pdf) ·
+[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.2.0.pdf) ·
 [STM32F103ZE Examples](examples/README.md) ·
 [Install & Upgrade](docs/INSTALL.md) ·
 [RAM Debugging](docs/RAM-DEBUG.md) ·

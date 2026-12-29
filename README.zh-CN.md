@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>接入: USB · 以太网 · Wi-Fi</code> &nbsp;·&nbsp;
   <code>协议: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>版本: v0.1.18</code>
+  <code>版本: v0.2.0</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe"><strong>下载 Windows 安装包（v0.1.18）</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.1.18.pdf"><strong>中文使用手册（PDF）</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe"><strong>下载 Windows 安装包（v0.2.0）</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.2.0.pdf"><strong>中文使用手册（PDF）</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.zh-CN.md"><strong>示例工程</strong></a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
@@ -109,7 +109,7 @@
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · 安装</b></sub><br /><br />
-      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.1.18/ProbeX-Keil-Debugger-Setup-0.1.18.exe">Windows 安装包 v0.1.18</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
+      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe">Windows 安装包 v0.2.0</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · 连接</b></sub><br /><br />
@@ -126,10 +126,10 @@
 
 - **运行环境** — Windows **32 位 Keil µVision 5** + 兼容 ProbeX V2.0 探针（HSLink Pro / akaLink Lite / Raspberry Pi Pico 2 / HPM5E00EVK 以太网探针 / ESP32-C6 Wi-Fi 探针等）。
 - **目标支持** — 面向 Arm Cortex-M 系列器件（支持 STM32、RP2350 等常见芯片及多核平台），Flash 烧录能力随所选 CMSIS DFP 与 `.flm` 算法扩展。
-- **使用说明** — ETM 指令历史目前面向 RP2350 Core 0（滚动保留最多 8,192 条指令）；物理 SWO 采集取决于探针与目标接线；Flash 软件断点为实验性功能；安装包附 SHA-256 校验值，详见 [v0.1.18 版本说明](docs/releases/0.1.18.zh-CN.md)。
+- **使用说明** — ETM 指令历史目前面向 RP2350 Core 0（滚动保留最多 8,192 条指令）；物理 SWO 采集取决于探针与目标接线；Flash 软件断点为实验性功能；安装包附 SHA-256 校验值，详见 [v0.2.0 版本说明](docs/releases/0.2.0.zh-CN.md)。
 
-[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.1.18.pdf) ·
-[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.1.18-en.pdf) ·
+[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.2.0.pdf) ·
+[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.2.0-en.pdf) ·
 [STM32F103ZE 示例工程](examples/README.zh-CN.md) ·
 [安装与升级](docs/INSTALL.zh-CN.md) ·
 [RAM 调试](docs/RAM-DEBUG.md) ·
