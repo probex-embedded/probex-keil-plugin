@@ -13,3 +13,11 @@ Use **Linked** to coordinate the cores. Use **Independent** to keep a peer halte
 ## Recover a session
 
 Check power, link speed and access permissions before reconnecting. If a peripheral read fails, check its clock and security attribution. A clean disconnect does not mean the failed access succeeded. After an uncertain write, inspect the device state before deciding whether another write is appropriate.
+
+### After a SWD memory fault
+
+Version 0.3.1 fixes duplicate recovery after a managed SWD memory fault. The debugger reports the original error and never replays the failed transfer during recovery.
+
+On disconnect, the debugger restores the saved security view in the memory access port’s Control/Status Word (CSW) and checks it by reading it back. If verification fails, treat the port state as unknown. Check the connection and debug permissions before reconnecting.
+
+After a failed write, check the target state before trying again. Restoring the access port cannot undo a write that reached the device.

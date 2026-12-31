@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>接入: USB · 以太网 · Wi-Fi</code> &nbsp;·&nbsp;
   <code>协议: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>版本: v0.3.0</code>
+  <code>版本: v0.3.1</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe"><strong>下载 Windows 安装包（v0.3.0）</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.0.pdf"><strong>中文使用手册（PDF）</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.1/ProbeX-Keil-Debugger-Setup-0.3.1.exe"><strong>下载 Windows 安装包（v0.3.1）</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.1.pdf"><strong>中文使用手册（PDF）</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.zh-CN.md"><strong>示例工程</strong></a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
@@ -34,11 +34,11 @@
   </a>
 </p>
 
-## 0.3.0 新功能
+## 0.3.1 更新内容
 
-在 **ProbeX Session** 中并排查看两核寄存器，切换联动与独立控制，并在 MCXN947 CPU0 上查看短时指令历史。新版也改进了 SWD 内存访问故障后的调试端口恢复。
+0.3.1 修复了受管 SWD 内存访问故障触发重复恢复的问题。调试器保留原始错误，恢复过程中不会重放失败的读写操作。
 
-[版本说明](docs/releases/0.3.0.zh-CN.md) · [双核操作指南](docs/SESSION.zh-CN.md)
+[版本说明](docs/releases/0.3.1.zh-CN.md) · [双核操作指南](docs/SESSION.zh-CN.md)
 
 ## 01 · 多通路连接、目标扫描与 Flash / RAM 烧录
 
@@ -115,7 +115,7 @@
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · 安装</b></sub><br /><br />
-      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe">Windows 安装包 v0.3.0</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
+      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.1/ProbeX-Keil-Debugger-Setup-0.3.1.exe">Windows 安装包 v0.3.1</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · 连接</b></sub><br /><br />
@@ -134,8 +134,8 @@
 - **目标支持** — 面向 Arm Cortex-M 系列器件（支持 STM32、RP2350 等常见芯片及多核平台），Flash 烧录能力随所选 CMSIS DFP 与 `.flm` 算法扩展。
 - **使用限制** — Trace 能力取决于内核、时钟和接线。Flash 软件断点仍为实验功能。
 
-[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.3.0.pdf) ·
-[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.0-en.pdf) ·
+[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.3.1.pdf) ·
+[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.1-en.pdf) ·
 [STM32F103ZE 示例工程](examples/README.zh-CN.md) ·
 [安装与升级](docs/INSTALL.zh-CN.md) ·
 [RAM 调试](docs/RAM-DEBUG.md) ·

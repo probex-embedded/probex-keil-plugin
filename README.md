@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>Access: USB · Ethernet · Wi-Fi</code> &nbsp;·&nbsp;
   <code>Link: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>Release: v0.3.0</code>
+  <code>Release: v0.3.1</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe"><strong>Download Windows Installer (v0.3.0)</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.0-en.pdf"><strong>User Guide (PDF)</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.1/ProbeX-Keil-Debugger-Setup-0.3.1.exe"><strong>Download Windows Installer (v0.3.1)</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.1-en.pdf"><strong>User Guide (PDF)</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.md"><strong>Examples</strong></a>
   &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -34,11 +34,11 @@
   </a>
 </p>
 
-## New in 0.3.0
+## Changes in 0.3.1
 
-Compare both cores in **ProbeX Session**, switch between linked and independent control, and review short instruction histories on MCXN947 CPU0. The updated driver also recovers the debug port after a confirmed SWD memory fault.
+Version 0.3.1 fixes duplicate recovery after a managed SWD memory fault. The debugger reports the original error and never replays the failed transfer during recovery.
 
-[Release notes](docs/releases/0.3.0.md) · [Dual-core workflow](docs/SESSION.md)
+[Release notes](docs/releases/0.3.1.md) · [Dual-core workflow](docs/SESSION.md)
 
 ## 01 · Multi-Transport Connect, Target Scan & Flash / RAM Programming
 
@@ -115,7 +115,7 @@ Compare both cores in **ProbeX Session**, switch between linked and independent 
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · INSTALL</b></sub><br /><br />
-      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe">Windows installer (v0.3.0)</a>, confirm your MDK path and install (existing drivers stay intact).
+      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.1/ProbeX-Keil-Debugger-Setup-0.3.1.exe">Windows installer (v0.3.1)</a>, confirm your MDK path and install (existing drivers stay intact).
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · CONNECT</b></sub><br /><br />
@@ -134,8 +134,8 @@ Compare both cores in **ProbeX Session**, switch between linked and independent 
 - **Target support** — Built for Arm Cortex-M devices (including STM32, RP2350, and multicore targets); Flash programming scales with your selected CMSIS DFP and `.flm` algorithms.
 - **Limits** — Trace depends on the core, clock and wiring. Flash software breakpoints are experimental.
 
-[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.0-en.pdf) ·
-[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.3.0.pdf) ·
+[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.1-en.pdf) ·
+[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.3.1.pdf) ·
 [STM32F103ZE Examples](examples/README.md) ·
 [Install & Upgrade](docs/INSTALL.md) ·
 [RAM Debugging](docs/RAM-DEBUG.md) ·
