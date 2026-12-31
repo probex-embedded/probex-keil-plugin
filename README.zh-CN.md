@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>接入: USB · 以太网 · Wi-Fi</code> &nbsp;·&nbsp;
   <code>协议: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>版本: v0.2.0</code>
+  <code>版本: v0.3.0</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe"><strong>下载 Windows 安装包（v0.2.0）</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.2.0.pdf"><strong>中文使用手册（PDF）</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe"><strong>下载 Windows 安装包（v0.3.0）</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.0.pdf"><strong>中文使用手册（PDF）</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.zh-CN.md"><strong>示例工程</strong></a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
@@ -33,6 +33,12 @@
     <img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@083cb7419b73603e0f02cda37588f876a439cd1b/docs/images/keil-capabilities-zh.2a4027c3e5d0.svg" alt="ProbeX for Keil MDK — 全功能原生 AGDI 驱动能力全景" width="100%" />
   </a>
 </p>
+
+## 0.3.0 新功能
+
+在 **ProbeX Session** 中并排查看两核寄存器，切换联动与独立控制，并在 MCXN947 CPU0 上查看短时指令历史。新版也改进了 SWD 内存访问故障后的调试端口恢复。
+
+[版本说明](docs/releases/0.3.0.zh-CN.md) · [双核操作指南](docs/SESSION.zh-CN.md)
 
 ## 01 · 多通路连接、目标扫描与 Flash / RAM 烧录
 
@@ -69,7 +75,7 @@
 
 - **Live Watch & Logic Analyzer（免 SWO 实时波形）** — 程序全速运行时通过 **MEM-AP** 持续采样变量，直接驱动 Keil 原生逻辑分析仪绘制多路波形；即使目标板未引出 SWO 引脚，也能实时观测 PID 与传感器曲线。
 - **Event Recorder / RTX Viewer & Semihosting** — 原生接入 Keil 事件记录器、RTOS 线程调度视图与 Semihosting 控制台输出。
-- **Trace Data 与片上 ETM 指令历史** — 能力感知的硬件 Trace / SWO 配置；在支持片上 DMA/ETM 的目标上（当前支持 RP2350 Core 0）滚动捕获最多 **8,192 条真实执行过的指令 PC**，停机按 `Ctrl+T` 即可在反汇编窗口倒推真实执行路径，无需昂贵外部 Trace 盒子。
+- **Trace Data 与 ETM** — 按目标选择 [RP2350 DMA、MCXN947 ETB 或 SWO 采样](ETM.zh-CN.md)。
 
 <table>
   <tr>
@@ -109,7 +115,7 @@
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · 安装</b></sub><br /><br />
-      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe">Windows 安装包 v0.2.0</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
+      关闭 µVision，运行 <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe">Windows 安装包 v0.3.0</a>，确认自动识别的 MDK 目录并安装（不替换其他驱动）。
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · 连接</b></sub><br /><br />
@@ -126,10 +132,10 @@
 
 - **运行环境** — Windows **32 位 Keil µVision 5** + 兼容 ProbeX V2.0 探针（HSLink Pro / akaLink Lite / Raspberry Pi Pico 2 / HPM5E00EVK 以太网探针 / ESP32-C6 Wi-Fi 探针等）。
 - **目标支持** — 面向 Arm Cortex-M 系列器件（支持 STM32、RP2350 等常见芯片及多核平台），Flash 烧录能力随所选 CMSIS DFP 与 `.flm` 算法扩展。
-- **使用说明** — ETM 指令历史目前面向 RP2350 Core 0（滚动保留最多 8,192 条指令）；物理 SWO 采集取决于探针与目标接线；Flash 软件断点为实验性功能；安装包附 SHA-256 校验值，详见 [v0.2.0 版本说明](docs/releases/0.2.0.zh-CN.md)。
+- **使用限制** — Trace 能力取决于内核、时钟和接线。Flash 软件断点仍为实验功能。
 
-[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.2.0.pdf) ·
-[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.2.0-en.pdf) ·
+[中文用户手册（PDF）](docs/ProbeX-Keil-Guide-0.3.0.pdf) ·
+[English Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.0-en.pdf) ·
 [STM32F103ZE 示例工程](examples/README.zh-CN.md) ·
 [安装与升级](docs/INSTALL.zh-CN.md) ·
 [RAM 调试](docs/RAM-DEBUG.md) ·

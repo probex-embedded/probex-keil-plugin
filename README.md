@@ -16,12 +16,12 @@
   <code>IDE: Keil µVision 5 (32-bit)</code> &nbsp;·&nbsp;
   <code>Access: USB · Ethernet · Wi-Fi</code> &nbsp;·&nbsp;
   <code>Link: SWD · JTAG · APv2</code> &nbsp;·&nbsp;
-  <code>Release: v0.2.0</code>
+  <code>Release: v0.3.0</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe"><strong>Download Windows Installer (v0.2.0)</strong></a>
-  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.2.0-en.pdf"><strong>User Guide (PDF)</strong></a>
+  <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe"><strong>Download Windows Installer (v0.3.0)</strong></a>
+  &nbsp;·&nbsp; <a href="docs/ProbeX-Keil-Guide-0.3.0-en.pdf"><strong>User Guide (PDF)</strong></a>
   &nbsp;·&nbsp; <a href="examples/README.md"><strong>Examples</strong></a>
   &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -33,6 +33,12 @@
     <img src="https://cdn.jsdelivr.net/gh/probex-embedded/probex-keil-plugin@083cb7419b73603e0f02cda37588f876a439cd1b/docs/images/keil-capabilities-en.43f8e1b62852.svg" alt="ProbeX for Keil MDK — Full-Stack Native AGDI Capabilities" width="100%" />
   </a>
 </p>
+
+## New in 0.3.0
+
+Compare both cores in **ProbeX Session**, switch between linked and independent control, and review short instruction histories on MCXN947 CPU0. The updated driver also recovers the debug port after a confirmed SWD memory fault.
+
+[Release notes](docs/releases/0.3.0.md) · [Dual-core workflow](docs/SESSION.md)
 
 ## 01 · Multi-Transport Connect, Target Scan & Flash / RAM Programming
 
@@ -69,7 +75,7 @@
 
 - **Live Watch & Logic Analyzer (no SWO pin needed)** — Sample running variables via **MEM-AP** to plot multi-channel waveforms inside Keil's native Logic Analyzer, even when SWO is not wired out.
 - **Event Recorder / RTX Viewer & Semihosting** — Drop-in integration with Keil's RTOS thread/event timelines and console output.
-- **Trace Data & On-Chip ETM History** — Capability-aware Trace/SWO setup; on supported on-chip DMA/ETM targets (currently RP2350 Core 0), captures up to **8,192 actual executed instruction PCs**—press `Ctrl+T` after halting to trace back in Disassembly with zero external trace hardware.
+- **Trace Data and ETM** — [Choose a capture mode](ETM.md) for RP2350 DMA, MCXN947 ETB or SWO sampling.
 
 <table>
   <tr>
@@ -109,7 +115,7 @@
   <tr>
     <td width="33%" valign="top">
       <sub><b>STEP 01 · INSTALL</b></sub><br /><br />
-      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.2.0/ProbeX-Keil-Debugger-Setup-0.2.0.exe">Windows installer (v0.2.0)</a>, confirm your MDK path and install (existing drivers stay intact).
+      Close µVision, run the <a href="https://github.com/probex-embedded/probex-keil-plugin/releases/download/v0.3.0/ProbeX-Keil-Debugger-Setup-0.3.0.exe">Windows installer (v0.3.0)</a>, confirm your MDK path and install (existing drivers stay intact).
     </td>
     <td width="33%" valign="top">
       <sub><b>STEP 02 · CONNECT</b></sub><br /><br />
@@ -126,10 +132,10 @@
 
 - **Requirements** — 32-bit **Keil µVision 5** on Windows + compatible ProbeX V2.0 probes (HSLink Pro, akaLink Lite, Raspberry Pi Pico 2, HPM5E00EVK Ethernet, ESP32-C6 Wi-Fi, etc.).
 - **Target support** — Built for Arm Cortex-M devices (including STM32, RP2350, and multicore targets); Flash programming scales with your selected CMSIS DFP and `.flm` algorithms.
-- **Notes** — ETM instruction history currently targets RP2350 Core 0 (up to 8,192 rolling instructions); physical SWO depends on probe and target wiring; Flash SW breakpoints are experimental; SHA-256 checksums are published in the [v0.2.0 release notes](docs/releases/0.2.0.md).
+- **Limits** — Trace depends on the core, clock and wiring. Flash software breakpoints are experimental.
 
-[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.2.0-en.pdf) ·
-[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.2.0.pdf) ·
+[User Guide (PDF)](docs/ProbeX-Keil-Guide-0.3.0-en.pdf) ·
+[中文手册 (PDF)](docs/ProbeX-Keil-Guide-0.3.0.pdf) ·
 [STM32F103ZE Examples](examples/README.md) ·
 [Install & Upgrade](docs/INSTALL.md) ·
 [RAM Debugging](docs/RAM-DEBUG.md) ·
